@@ -168,3 +168,15 @@ footer.landing-foot { position: relative; z-index: 2; text-align: center; color:
   .reveal { animation: none; opacity: 1; }
   .badge, .pill .dot, .aurora span { animation: none; }
 }
+
+/* The download CTA — the landing page's one true action now that the app is live. */
+.store-cta {
+  display: inline-block; text-decoration: none;
+  background: var(--brand); color: #fff;
+  font-size: 16px; font-weight: 700; letter-spacing: .01em;
+  padding: 15px 30px; border-radius: 999px; margin-bottom: 26px;
+  box-shadow: 0 8px 22px rgba(108, 99, 244, 0.32);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.store-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(108, 99, 244, 0.4); }
+.store-cta:active { transform: translateY(0); }
