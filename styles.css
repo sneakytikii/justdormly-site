@@ -2,6 +2,28 @@
    One file so a restyle is a single edit. Loaded by every page.
    Palette is the brand periwinkle (matches the app's Theme.brand + the logo mark). */
 
+/* ---- Fonts: served from this site, so no page asks another company for anything ----
+   The latin subsets of the two variable fonts that Google Fonts served on 2026-11-26.
+   Both are under the SIL Open Font License 1.1; the license texts sit next to them in /fonts/.
+   Characters outside that range (such as the right arrow on the privacy page) use the system
+   font, exactly as they did with Google's copy. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/sora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ---- Design tokens ---- */
 :root {
   --brand:        #6C63F4;   /* periwinkle — matches the iOS app + the logo */
@@ -180,3 +202,16 @@ footer.landing-foot { position: relative; z-index: 2; text-align: center; color:
 }
 .store-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(108, 99, 244, 0.4); }
 .store-cta:active { transform: translateY(0); }
+
+/* =========================  LINK PAGES (l/index.html)  =========================
+   Their Content-Security-Policy blocks inline style attributes, so the reveal delays are classes.
+   The invite page (i/index.html) reuses d1 to d7. */
+.d1 { --d: .05s; } .d2 { --d: .14s; } .d3 { --d: .22s; } .d4 { --d: .30s; }
+.d5 { --d: .38s; } .d6 { --d: .46s; } .d7 { --d: .54s; }
+.aurora.clip { overflow: hidden; }   /* keeps the blobs inside a phone-width page (no sideways overflow) */
+.hero h1.long { font-size: clamp(32px, 7vw, 52px); }   /* a sentence-length heading */
+.fine { max-width: 460px; margin: 0 0 24px; }
+.fine p { margin: 6px 0; font-size: 15px; }
+/* A body's overflow applies to the whole viewport, so .landing's overflow: hidden stops a page taller
+   than the screen from scrolling. The link pages scroll and keep the blobs in with .aurora.clip. */
+.landing.scrolls { overflow: visible; }

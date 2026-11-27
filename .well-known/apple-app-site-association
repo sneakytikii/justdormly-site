@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7RDRLUHWB6.com.danielkim.The-Hub"],
+        "components": [
+          { "/": "/i", "comment": "Invite link, canonical form /i/?c=KQBTMR" },
+          { "/": "/i/*", "comment": "Invite page with the trailing slash, and the /i/<CODE> alias" },
+          { "/": "/l", "comment": "Listing link (sharing lane)" },
+          { "/": "/l/*", "comment": "Listing link (sharing lane)" }
+        ]
+      }
+    ]
+  },
+  "appclips": {
+    "apps": ["7RDRLUHWB6.com.danielkim.The-Hub.Clip"]
+  }
+}
