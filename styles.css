@@ -203,7 +203,7 @@ footer.landing-foot { position: relative; z-index: 2; text-align: center; color:
 .store-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(108, 99, 244, 0.4); }
 .store-cta:active { transform: translateY(0); }
 
-/* =========================  LINK PAGES (l/index.html)  =========================
+/* =========================  LINK PAGES (l/index.html, i/index.html)  =========================
    Their Content-Security-Policy blocks inline style attributes, so the reveal delays are classes.
    The invite page (i/index.html) reuses d1 to d7. */
 .d1 { --d: .05s; } .d2 { --d: .14s; } .d3 { --d: .22s; } .d4 { --d: .30s; }
@@ -215,3 +215,37 @@ footer.landing-foot { position: relative; z-index: 2; text-align: center; color:
 /* A body's overflow applies to the whole viewport, so .landing's overflow: hidden stops a page taller
    than the screen from scrolling. The link pages scroll and keep the blobs in with .aurora.clip. */
 .landing.scrolls { overflow: visible; }
+
+/* =========================  INVITE PAGE (i/index.html)  =========================
+   Zero-tap invite spec W4. Like the listing page it uses .d1 to .d7, .fine, .aurora.clip and
+   .landing.scrolls above (its Content-Security-Policy blocks inline style attributes). invite.js puts
+   the device class (ios, android or other) on <html>, and has-code once the link's code passed the
+   app's checks. The code block stays hidden without a good code; without JavaScript the iPhone notes
+   and a plain App Store link show. */
+.invite-code {
+  display: none; margin: 22px 0 18px; padding: 16px 22px; border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid var(--line-brand, rgba(108, 99, 244, 0.149));   /* design rule 2: --brand at 14.9% */
+}
+.has-code .invite-code { display: block; }
+.invite-code .label { margin: 0; font-size: 14px; color: var(--muted); }
+.invite-code .code {
+  margin: 4px 0 10px; padding-left: .28em;   /* the padding balances the letter spacing after the last letter */
+  font: 700 34px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .28em; color: var(--ink);
+}
+.invite-code .copy {
+  min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--brand);
+  background: transparent; color: var(--brand-strong); font: 600 15px var(--body); cursor: pointer;
+}
+.invite-code .copy:hover { color: var(--brand); }
+.invite .status { min-height: 1.4em; margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.invite .notes p { display: none; }
+.invite .notes .note-ios { display: block; }
+.invite .notes .note-copy { display: none; }
+.has-code.ios .invite .notes .note-copy { display: block; }
+.android .invite .notes .note-ios, .other .invite .notes .note-ios { display: none; }
+.android .invite .notes .note-android, .other .invite .notes .note-other { display: block; }
+.android .invite #get { display: none; }
+/* The textarea invite.js copies from for a moment: fixed, so taking focus never scrolls the page,
+   and 16px, so Safari does not zoom. */
+.offscreen { position: fixed; left: -9999px; top: 0; font-size: 16px; }
